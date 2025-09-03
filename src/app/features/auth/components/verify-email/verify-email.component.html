@@ -1,0 +1,65 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <!-- Loading State -->
+    <div class="text-center" *ngIf="isLoading">
+      <div class="w-16 h-16 mx-auto bg-gradient-to-r from-primary-500 to-secondary-500 rounded-xl flex items-center justify-center mb-6">
+        <svg class="animate-spin h-8 w-8 text-white" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-display font-bold text-gray-900">
+        Verifying your email...
+      </h2>
+      <p class="mt-2 text-sm text-gray-600">
+        Please wait while we verify your email address.
+      </p>
+    </div>
+
+    <!-- Success State -->
+    <div class="text-center" *ngIf="!isLoading && isVerified">
+      <div class="w-16 h-16 mx-auto bg-success-100 rounded-full flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-display font-bold text-gray-900 mb-4">
+        Email verified successfully!
+      </h2>
+      <p class="text-gray-600 mb-8">
+        Your account has been verified. You can now sign in to start shopping.
+      </p>
+      <div class="space-y-4">
+        <button (click)="navigateToLogin()" class="w-full btn-primary">
+          Sign in to your account
+        </button>
+        <button (click)="navigateToHome()" class="w-full btn-secondary">
+          Continue to homepage
+        </button>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div class="text-center" *ngIf="!isLoading && !isVerified">
+      <div class="w-16 h-16 mx-auto bg-error-100 rounded-full flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-error-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-display font-bold text-gray-900 mb-4">
+        Verification failed
+      </h2>
+      <p class="text-gray-600 mb-8">
+        {{errorMessage}}
+      </p>
+      <div class="space-y-4">
+        <button (click)="navigateToLogin()" class="w-full btn-primary">
+          Go to sign in
+        </button>
+        <button (click)="navigateToHome()" class="w-full btn-secondary">
+          Back to homepage
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
